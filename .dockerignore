@@ -1,0 +1,11 @@
+node_modules
+dist
+.git
+.chrome
+chrome
+*.md
+.prettierrc
+.eslintrc*
+eslint.config.mjs
+test
+coverage
