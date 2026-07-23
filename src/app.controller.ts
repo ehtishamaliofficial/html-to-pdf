@@ -10,7 +10,10 @@ import {
 import type { Response } from 'express';
 import { AppService } from './app.service';
 import { GeneratePdfDto } from './dto/generate-pdf.dto';
-import { GenerateScreenshotDto, ScreenshotFormat } from './dto/generate-screenshot.dto';
+import {
+  GenerateScreenshotDto,
+  ScreenshotFormat,
+} from './dto/generate-screenshot.dto';
 
 /**
  * Root application controller.

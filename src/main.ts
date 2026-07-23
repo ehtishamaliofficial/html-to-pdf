@@ -42,6 +42,9 @@ async function bootstrap() {
   // ── Start ──────────────────────────────────────────────────────────────
   const port = process.env.PORT ?? 3000;
   await app.listen(port);
-  logger.log(`Application is running on: http://localhost:${port}/api/v1`, 'Bootstrap');
+  logger.log(
+    `Application is running on: http://localhost:${port}/api/v1`,
+    'Bootstrap',
+  );
 }
 bootstrap();

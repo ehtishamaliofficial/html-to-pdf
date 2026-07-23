@@ -5,7 +5,10 @@ import {
 } from '@nestjs/common';
 import type { PaperFormat, ScreenshotOptions } from 'puppeteer';
 import { GeneratePdfDto } from './dto/generate-pdf.dto';
-import { GenerateScreenshotDto, ScreenshotFormat } from './dto/generate-screenshot.dto';
+import {
+  GenerateScreenshotDto,
+  ScreenshotFormat,
+} from './dto/generate-screenshot.dto';
 import { BrowserPoolService } from './services/browser-pool.service';
 
 /** Default timeout for page rendering (ms). */
@@ -77,7 +80,7 @@ export class AppService {
     try {
       // Set content with timeout to prevent hanging on bad HTML
       await page.setContent(dto.html, {
-        waitUntil: 'load' as any,
+        waitUntil: 'load',
         timeout: RENDER_TIMEOUT_MS,
       });
 
@@ -136,7 +139,9 @@ export class AppService {
    * @returns {Promise<Buffer>} The screenshot image as a Buffer.
    * @throws {InternalServerErrorException} If Chrome fails or rendering times out.
    */
-  async generateScreenshotFromHtml(dto: GenerateScreenshotDto): Promise<Buffer> {
+  async generateScreenshotFromHtml(
+    dto: GenerateScreenshotDto,
+  ): Promise<Buffer> {
     const page = await this.browserPool.acquirePage();
     try {
       const viewportWidth = dto.width ?? 1280;
@@ -145,7 +150,7 @@ export class AppService {
       await page.setViewport({ width: viewportWidth, height: viewportHeight });
 
       await page.setContent(dto.html, {
-        waitUntil: 'load' as any,
+        waitUntil: 'load',
         timeout: RENDER_TIMEOUT_MS,
       });
 
@@ -164,7 +169,7 @@ export class AppService {
       this.logger.log(
         `Screenshot generated — ${screenshotType}, ${viewportWidth}x${viewportHeight}, ${(imageBuffer as Buffer).byteLength} bytes`,
       );
-      return Buffer.from(imageBuffer as Uint8Array);
+      return Buffer.from(imageBuffer);
     } catch (error) {
       this.logger.error(
         `Screenshot generation failed: ${error instanceof Error ? error.message : String(error)}`,

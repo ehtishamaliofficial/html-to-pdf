@@ -13,7 +13,9 @@ describe('AppController (e2e)', () => {
     }).compile();
 
     app = moduleFixture.createNestApplication();
-    app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
+    app.useGlobalPipes(
+      new ValidationPipe({ whitelist: true, transform: true }),
+    );
     await app.init();
   });
 
@@ -34,7 +36,9 @@ describe('AppController (e2e)', () => {
       .expect(201)
       .expect('Content-Type', 'application/pdf');
 
-    expect(res.headers['content-disposition']).toBe('inline; filename="custom.pdf"');
+    expect(res.headers['content-disposition']).toBe(
+      'inline; filename="custom.pdf"',
+    );
     expect(res.body).toBeInstanceOf(Buffer);
     expect(res.body.length).toBeGreaterThan(0);
   }, 30000);

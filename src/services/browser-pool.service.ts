@@ -114,7 +114,9 @@ export class BrowserPoolService implements OnModuleInit, OnModuleDestroy {
    * restriction on `import()` in CommonJS modules compiled by NestJS.
    */
   private async loadPuppeteer(): Promise<any> {
-    const mod = await (Function('return import("puppeteer")')() as Promise<any>);
+    const mod = await (Function(
+      'return import("puppeteer")',
+    )() as Promise<any>);
     return mod.default || mod;
   }
 
@@ -162,7 +164,13 @@ export class BrowserPoolService implements OnModuleInit, OnModuleDestroy {
   private get chromeBinaryNames(): string[] {
     return process.platform === 'win32'
       ? ['chrome.exe']
-      : ['chrome', 'chromium', 'chromium-browser', 'google-chrome', 'google-chrome-stable'];
+      : [
+          'chrome',
+          'chromium',
+          'chromium-browser',
+          'google-chrome',
+          'google-chrome-stable',
+        ];
   }
 
   /**
@@ -193,11 +201,29 @@ export class BrowserPoolService implements OnModuleInit, OnModuleDestroy {
     if (process.platform === 'win32') {
       return [
         process.env.PROGRAMFILES &&
-          path.join(process.env.PROGRAMFILES, 'Google', 'Chrome', 'Application', 'chrome.exe'),
+          path.join(
+            process.env.PROGRAMFILES,
+            'Google',
+            'Chrome',
+            'Application',
+            'chrome.exe',
+          ),
         process.env['PROGRAMFILES(X86)'] &&
-          path.join(process.env['PROGRAMFILES(X86)'], 'Google', 'Chrome', 'Application', 'chrome.exe'),
+          path.join(
+            process.env['PROGRAMFILES(X86)'],
+            'Google',
+            'Chrome',
+            'Application',
+            'chrome.exe',
+          ),
         process.env.LOCALAPPDATA &&
-          path.join(process.env.LOCALAPPDATA, 'Google', 'Chrome', 'Application', 'chrome.exe'),
+          path.join(
+            process.env.LOCALAPPDATA,
+            'Google',
+            'Chrome',
+            'Application',
+            'chrome.exe',
+          ),
       ].filter(Boolean) as string[];
     }
 

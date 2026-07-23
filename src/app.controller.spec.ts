@@ -24,16 +24,26 @@ describe('AppController', () => {
         {
           provide: AppService,
           useValue: {
-            getHello: jest.fn().mockReturnValue('HTML to PDF Conversion Service is running.'),
+            getHello: jest
+              .fn()
+              .mockReturnValue('HTML to PDF Conversion Service is running.'),
             getHealthInfo: jest.fn().mockReturnValue({
               status: 'ok',
               uptime: 100,
               chrome: { connected: true },
-              memory: { rss: '50.0 MB', heapUsed: '25.0 MB', heapTotal: '40.0 MB' },
+              memory: {
+                rss: '50.0 MB',
+                heapUsed: '25.0 MB',
+                heapTotal: '40.0 MB',
+              },
               timestamp: '2026-07-22T12:00:00.000Z',
             }),
-            generatePdfFromHtml: jest.fn().mockResolvedValue(Buffer.from('fake-pdf-content')),
-            generateScreenshotFromHtml: jest.fn().mockResolvedValue(Buffer.from('fake-image')),
+            generatePdfFromHtml: jest
+              .fn()
+              .mockResolvedValue(Buffer.from('fake-pdf-content')),
+            generateScreenshotFromHtml: jest
+              .fn()
+              .mockResolvedValue(Buffer.from('fake-image')),
           },
         },
         {

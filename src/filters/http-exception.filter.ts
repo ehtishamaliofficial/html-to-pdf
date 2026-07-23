@@ -49,12 +49,15 @@ export class HttpExceptionFilter implements ExceptionFilter {
       message =
         typeof exceptionResponse === 'string'
           ? exceptionResponse
-          : (exceptionResponse as any).message ?? exception.message;
-      error = (exceptionResponse as any).error ?? HttpStatus[statusCode] ?? 'Error';
+          : ((exceptionResponse as any).message ?? exception.message);
+      error =
+        (exceptionResponse as any).error ?? HttpStatus[statusCode] ?? 'Error';
     } else {
       statusCode = HttpStatus.INTERNAL_SERVER_ERROR;
       message =
-        exception instanceof Error ? exception.message : 'An unexpected error occurred';
+        exception instanceof Error
+          ? exception.message
+          : 'An unexpected error occurred';
       error = 'Internal Server Error';
 
       // Log unexpected errors with full stack trace
